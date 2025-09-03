@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Likitha Paidi – Portfolio</title>
+  <meta name="description" content="Portfolio website of Likitha Paidi – BSc (Computer Science)."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1021;
+      --bg-soft:#111735;
+      --card:#0f1530;
+      --text:#eaf1ff;
+      --muted:#a9b4d0;
+      --primary:#7c5cff;
+      --accent:#00d2ff;
+      --glow: 0 0 60px rgba(124,92,255,.35), 0 0 100px rgba(0,210,255,.25);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1200px 800px at 10% -10%, rgba(124,92,255,.25), transparent 50%), radial-gradient(900px 600px at 110% 10%, rgba(0,210,255,.18), transparent 40%), var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,92%);margin:0 auto}
+    .nav{position:sticky;top:0;backdrop-filter:blur(10px);background:linear-gradient(180deg, rgba(11,16,33,.85), rgba(11,16,33,.65));z-index:50;border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.4px}
+    .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:var(--glow)}
+    .nav a{opacity:.9;font-weight:600}
+    .nav-links{display:flex;gap:22px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#0a0f20;font-weight:700; box-shadow:0 10px 30px rgba(0,210,255,.25), 0 6px 16px rgba(124,92,255,.25);transition:transform .2s ease}
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero{padding:92px 0 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .tag{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.3);color:#dcd7ff;font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+    h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(32px,6vw,54px);line-height:1.02;margin:16px 0}
+    .lead{font-size:18px;color:var(--muted);max-width:60ch}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:20px}
+    .info-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .info{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:14px}
+    .info small{color:var(--muted)}
+
+    section{padding:56px 0}
+    .section-title{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:28px;margin:0 0 18px}
+    .grid{display:grid;gap:18px}
+    .skills{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+    .chip{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:12px 14px;border-radius:12px;font-weight:600}
+
+    .cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px}
+    .card h3{margin:6px 0 8px}
+    .sub{color:var(--muted);font-size:14px}
+
+    .timeline{position:relative}
+    .timeline:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(var(--primary), transparent)}
+    .titem{position:relative;padding-left:34px;margin:16px 0}
+    .titem:before{content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;border-radius:999px;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:var(--glow)}
+
+    .contact{display:grid;gap:14px;grid-template-columns:1.2fr .8fr}
+    .contact-card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;background:#0c132d;border:1px solid rgba(255,255,255,.08);color:var(--text)}
+    textarea{min-height:110px}
+
+    footer{padding:36px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .info-list{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> <span>Likitha Paidi</span></div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#certs">Certificates</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact">Hire Me</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container hero">
+    <div>
+      <span class="tag">BSc (Computer Science) — 2nd year</span>
+      <h1>Hi, I'm Likitha—
+        <br><span style="background:linear-gradient(135deg,var(--accent),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent">aspiring developer</span> with a love for clean UI and problem‑solving.</h1>
+      <p class="lead">To start my career in an organisation that values creativity, innovation and continuous improvement, where I can apply my skills and knowledge to achieve professional growth and contribute to the company’s goals.</p>
+      <div style="display:flex;gap:12px;margin-top:18px">
+        <a class="btn" href="mailto:paidilikitha@gmail.com">Email Me</a>
+        <a class="btn" href="#" onclick="alert('Add your PDF to the repo at /assets/LIKITHA_PAIDI_Resume.pdf and update this link!')">Download Résumé</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="info-list">
+        <div class="info"><small>Phone</small><div><a href="tel:+917396789537">+91 73967 89537</a></div></div>
+        <div class="info"><small>Email</small><div><a href="mailto:paidilikitha@gmail.com">paidilikitha@gmail.com</a></div></div>
+        <div class="info"><small>Location</small><div>Amadalavalasa, Srikakulam — 532185</div></div>
+        <div class="info"><small>Languages</small><div>Telugu, English</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <div class="card">
+        I'm a Computer Science undergraduate focused on building strong foundations in programming and communication. I enjoy learning by doing—whether it's practicing C programming, exploring Python and Java basics, or collaborating with classmates on mini projects. I'm adaptable, a good team player, and excited to grow into a full‑stack role over time.
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid skills">
+        <div class="chip">C Language</div>
+        <div class="chip">Communication</div>
+        <div class="chip">Problem Solving</div>
+        <div class="chip">Leadership</div>
+        <div class="chip">Adaptability</div>
+        <div class="chip">Python (Basics)</div>
+        <div class="chip">Java (Basics)</div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="titem">
+          <h3>B.Sc. (Computer Science) — Kakinada Sri Aditya Degree College, Srikakulam</h3>
+          <div class="sub">Pursuing 2nd year • CGPA: 8/10 up to 3rd semester</div>
+        </div>
+        <div class="titem">
+          <h3>Intermediate (M.P.C) — Narayana Junior College, Srikakulam</h3>
+          <div class="sub">Score: 84.5%</div>
+        </div>
+        <div class="titem">
+          <h3>SSC — Sri Sai Ram English Medium High School, Srikakulam</h3>
+          <div class="sub">CGPA: 10/10</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2 class="section-title">Certificates</h2>
+      <div class="grid cards">
+        <article class="card">
+          <h3>C — Cisco Networking Academy</h3>
+          <div class="sub">Completed foundational C programming course</div>
+        </article>
+        <article class="card">
+          <h3>English Communication — Pearson MePro</h3>
+          <div class="sub">Communication and language proficiency</div>
+        </article>
+        <article class="card">
+          <h3>Microsoft Azure</h3>
+          <div class="sub">Introductory cloud concepts</div>
+        </article>
+        <article class="card">
+          <h3>Python Essentials</h3>
+          <div class="sub">Core Python basics</div>
+        </article>
+        <article class="card">
+          <h3>Java — Oracle Academy</h3>
+          <div class="sub">Intro to Java programming</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid cards">
+        <article class="card">
+          <h3>Coming soon</h3>
+          <div class="sub">Add your mini projects here: title, brief, tech used, and a link.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="contact-card">
+        <h2 class="section-title" style="margin-top:0">Contact</h2>
+        <p class="sub" style="margin-top:-8px">I’m open to internships and project collaborations.</p>
+        <form onsubmit="event.preventDefault();window.location='mailto:paidilikitha@gmail.com?subject=Hello%20Likitha&body='+encodeURIComponent(document.getElementById('msg').value)">
+          <div style="display:grid;gap:10px">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email" required>
+            <textarea id="msg" name="message" placeholder="Your message" required></textarea>
+            <button class="btn" type="submit">Send Message</button>
+          </div>
+        </form>
+      </div>
+      <div class="contact-card">
+        <h3 style="margin-top:0">Quick Links</h3>
+        <ul class="sub" style="padding-left:18px;line-height:1.9">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certs">Certificates</a></li>
+          <li><a href="mailto:paidilikitha@gmail.com">Email</a></li>
+          <li><a href="tel:+917396789537">Phone</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div>&copy; <span id="year"></span> Likitha Paidi</div>
+      <div class="sub">Made with ❤️ and a splash of gradients.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
